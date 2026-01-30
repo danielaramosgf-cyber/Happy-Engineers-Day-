@@ -1,0 +1,116 @@
+<!DOCTYPE html> <html lang="es"> <head> <meta charset="UTF-8"> <title>Para Ti ❤️</title> <style>
+	•	{ box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(120deg, #1d2671, #c33764);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.container {
+  text-align: center;
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  max-width: 600px;
+  animation: fadeIn 2s ease;
+}
+
+h1 {
+  font-size: 2.5em;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1.2em;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 30px;
+  padding: 15px 30px;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: #ff5f8d;
+  color: white;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(255, 95, 141, 0.6);
+}
+
+.hidden-message {
+  margin-top: 25px;
+  font-size: 1.3em;
+  display: none;
+  animation: pop 0.8s ease forwards;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Corazones flotando */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+</style> </head> <body>
+<div class="container"> <h1>Para el ingeniero que amo ❤️</h1> <p> Puede que no hable en código,<br> pero mi corazón siempre compila contigo.<br> Gracias por ser mi persona favorita en este sistema llamado vida. </p>
+<button onclick="showSurprise()">Botón sorpresa ✨</button>
+
+<div class="hidden-message" id="surprise">
+  💖 Te amo más de lo que cualquier algoritmo puede calcular 💖
+</div>
+
+</div>
+<script> function showSurprise() { const msg = document.getElementById("surprise"); msg.style.display = "block"; launchHearts(); }
+function launchHearts() {
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    heart.style.fontSize = (16 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+}
+
+</script>
+</body> </html>
